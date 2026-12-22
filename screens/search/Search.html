@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransGo Jakarta — Pencarian</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface dark:bg-dark-surface flex flex-col">
+
+    <!-- Top Search Header -->
+    <header class="p-lg border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center gap-sm">
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Kembali ke peta"
+        class="inline-flex items-center justify-center w-tap-min h-tap-min rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low"
+      >
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <!-- COMPONENT: searchbar-with-suggestions -->
+      <form
+        data-component-id="searchbar-with-suggestions"
+        data-component-type="searchbar"
+        data-component-variant="with-suggestions"
+        role="search"
+        class="flex-1 flex items-center min-h-tap-min px-md py-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant gap-sm"
+      >
+        <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+        <input
+          id="search-query"
+          type="search"
+          value="Dukuh"
+          aria-label="Cari halte, stasiun, rute, atau tempat"
+          placeholder="Cari halte, stasiun, atau rute..."
+          class="flex-1 bg-transparent border-0 p-0 text-body-md font-body text-light-on-surface dark:text-dark-on-surface focus:ring-0"
+        />
+        <button type="button" aria-label="Hapus pencarian" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </form>
+    </header>
+
+    <main class="flex-1 p-lg flex flex-col gap-xl">
+
+      <!-- Recent Searches -->
+      <section aria-label="Pencarian terakhir" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Terakhir dicari
+          </h2>
+          <button type="button" class="text-label-sm font-label text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm">Hapus</span>
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-sm">
+          <button type="button" class="inline-flex items-center gap-xs min-h-tap-min px-md py-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">history</span>
+            <span data-design-text-token="label-sm">Bundaran HI</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-xs min-h-tap-min px-md py-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">history</span>
+            <span data-design-text-token="label-sm">Stasiun Manggarai</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Autocomplete Results Grouped by Type -->
+      <section aria-label="Hasil halte dan stasiun" class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Halte &amp; Stasiun
+        </h2>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 overflow-hidden">
+          <!-- Result 1: Dukuh Atas BNI (MRT + KRL + LRT + TJ) -->
+          <a href="#stop-dukuh-atas" class="min-h-tap-min p-md flex items-center justify-between gap-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <div class="flex items-center gap-md">
+              <div class="w-10 h-10 rounded-md bg-light-mrt-container dark:bg-dark-mrt-container text-light-on-mrt-container dark:text-dark-on-mrt-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">subway</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Stasiun Dukuh Atas BNI
+                </span>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-mrt-container dark:bg-dark-mrt-container text-light-on-mrt-container dark:text-dark-on-mrt-container font-label text-label-sm">MRT</span>
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-krl-container dark:bg-dark-krl-container text-light-on-krl-container dark:text-dark-on-krl-container font-label text-label-sm">KRL</span>
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-lrt-container dark:bg-dark-lrt-container text-light-on-lrt-container dark:text-dark-on-lrt-container font-label text-label-sm">LRT</span>
+                </div>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">350 m</span>
+          </a>
+
+          <!-- Result 2: Halte Dukuh Atas 1 (TJ) -->
+          <a href="#stop-dukuh-atas-1" class="min-h-tap-min p-md flex items-center justify-between gap-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <div class="flex items-center gap-md">
+              <div class="w-10 h-10 rounded-md bg-light-tj-container dark:bg-dark-tj-container text-light-on-tj-container dark:text-dark-on-tj-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_bus</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Halte Dukuh Atas 1
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  TransJakarta • Koridor 1, 4, 6
+                </span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">380 m</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Grouped by Route -->
+      <section aria-label="Hasil rute" class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Rute &amp; Koridor
+        </h2>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 overflow-hidden">
+          <a href="#route-4" class="min-h-tap-min p-md flex items-center justify-between gap-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <div class="flex items-center gap-md">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-tj dark:bg-dark-tj text-light-on-tj dark:text-dark-on-tj font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">directions_bus</span>
+                <span data-design-text-token="label-sm">TJ 4</span>
+              </span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                Pulo Gadung — Dukuh Atas 2
+              </span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="#route-lrt" class="min-h-tap-min p-md flex items-center justify-between gap-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <div class="flex items-center gap-md">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-lrt dark:bg-dark-lrt text-light-on-lrt dark:text-dark-on-lrt font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">tram</span>
+                <span data-design-text-token="label-sm">LRT BK</span>
+              </span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                Dukuh Atas — Jati Mulya
+              </span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Grouped by Places -->
+      <section aria-label="Hasil tempat" class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Tempat &amp; Kawasan
+        </h2>
+        <a href="#place-dukuh" class="min-h-tap-min p-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Kawasan TOD Dukuh Atas</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Menteng, Jakarta Pusat</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">directions</span>
+        </a>
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

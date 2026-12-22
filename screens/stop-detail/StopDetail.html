@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransGo Jakarta — Detail Halte &amp; Stasiun</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface dark:bg-dark-surface flex flex-col">
+
+    <!-- Contextual Header -->
+    <header class="p-lg pb-md flex flex-col gap-md border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+      <div class="flex items-center justify-between gap-sm">
+        <button
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Kembali"
+          class="inline-flex items-center justify-center w-tap-min h-tap-min rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface"
+        >
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <div class="flex items-center gap-xs">
+          <span class="w-2 h-2 rounded-full bg-light-ontime dark:bg-dark-ontime animate-pulse" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+            Diperbarui 5 dtk lalu
+          </span>
+        </div>
+
+        <button
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Simpan ke favorit"
+          aria-pressed="true"
+          class="inline-flex items-center justify-center w-tap-min h-tap-min rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary"
+        >
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+          Stasiun Dukuh Atas BNI
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+          350 m dari Anda • 4 mnt jalan kaki
+        </p>
+      </div>
+
+      <!-- Modes Served -->
+      <div class="flex flex-wrap items-center gap-xs" aria-label="Moda yang dilayani">
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-mrt-container dark:bg-dark-mrt-container text-light-on-mrt-container dark:text-dark-on-mrt-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">subway</span>
+          <span data-design-text-token="label-sm">MRT</span>
+        </span>
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-krl-container dark:bg-dark-krl-container text-light-on-krl-container dark:text-dark-on-krl-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">train</span>
+          <span data-design-text-token="label-sm">KRL</span>
+        </span>
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-lrt-container dark:bg-dark-lrt-container text-light-on-lrt-container dark:text-dark-on-lrt-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">tram</span>
+          <span data-design-text-token="label-sm">LRT</span>
+        </span>
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-tj-container dark:bg-dark-tj-container text-light-on-tj-container dark:text-dark-on-tj-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">directions_bus</span>
+          <span data-design-text-token="label-sm">TJ</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 p-lg flex flex-col gap-lg">
+
+      <!-- Mini Map Showing Stop & Nearby Interchange -->
+      <section aria-label="Peta mini dan transit sekitar" class="rounded-lg overflow-hidden border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-low dark:bg-dark-surface-container-low">
+        <div class="relative h-32 w-full">
+          <svg class="w-full h-full" viewBox="0 0 360 128" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="360" height="128" class="fill-light-surface-container-low dark:fill-dark-surface-container-low"/>
+            <path d="M180 0 V128" class="stroke-light-outline-variant/60 dark:stroke-dark-outline-variant/60" stroke-width="10"/>
+            <path d="M0 64 H360" class="stroke-light-outline-variant/60 dark:stroke-dark-outline-variant/60" stroke-width="10"/>
+            <path d="M174 0 V128" class="stroke-light-mrt dark:stroke-dark-mrt" stroke-width="4"/>
+            <path d="M0 60 H360" class="stroke-light-krl dark:stroke-dark-krl" stroke-width="3.5"/>
+            <path d="M180 64 L320 64" class="stroke-light-lrt dark:stroke-dark-lrt" stroke-width="3.5"/>
+            <circle cx="180" cy="64" r="8" class="fill-light-surface dark:fill-dark-surface stroke-light-primary dark:stroke-dark-primary" stroke-width="3.5"/>
+          </svg>
+          <div class="absolute bottom-sm left-sm right-sm flex items-center justify-between gap-sm">
+            <span class="px-sm py-xs rounded-sm bg-light-surface/95 dark:bg-dark-surface/95 border border-light-outline-variant/50 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface shadow-sm">
+              Terhubung ke Stasiun Sudirman &amp; Halte Dukuh Atas 1
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabs: Kedatangan | Rute | Fasilitas -->
+      <!-- COMPONENT: tabs-horizontal -->
+      <div
+        data-component-id="tabs-horizontal"
+        data-component-type="tabs"
+        data-component-variant="horizontal"
+        class="w-full flex flex-col gap-md"
+      >
+        <div role="tablist" aria-label="Detail stasiun" class="grid grid-cols-3 gap-xs p-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container">
+          <button
+            role="tab"
+            id="tab-kedatangan"
+            aria-selected="true"
+            aria-controls="panel-kedatangan"
+            tabindex="0"
+            onclick="switchStopTab('kedatangan')"
+            class="min-h-tap-min px-md py-sm rounded-sm bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface shadow-sm font-label text-label-md"
+          >
+            <span data-design-text-token="label-md">Kedatangan</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-rute"
+            aria-selected="false"
+            aria-controls="panel-rute"
+            tabindex="-1"
+            onclick="switchStopTab('rute')"
+            class="min-h-tap-min px-md py-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md"
+          >
+            <span data-design-text-token="label-md">Rute</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-fasilitas"
+            aria-selected="false"
+            aria-controls="panel-fasilitas"
+            tabindex="-1"
+            onclick="switchStopTab('fasilitas')"
+            class="min-h-tap-min px-md py-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md"
+          >
+            <span data-design-text-token="label-md">Fasilitas</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Kedatangan (Active) -->
+        <div
+          role="tabpanel"
+          id="panel-kedatangan"
+          aria-labelledby="tab-kedatangan"
+          tabindex="0"
+          class="flex flex-col gap-sm"
+        >
+          <!-- Arrival 1: MRT -->
+          <article class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-mrt dark:bg-dark-mrt text-light-on-mrt dark:text-dark-on-mrt font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">subway</span>
+                  <span data-design-text-token="label-sm">MRT</span>
+                </span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Arah Lebak Bulus
+                </span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-ontime dark:text-dark-ontime">
+                Tepat waktu • Peron 2
+              </span>
+            </div>
+            <div class="text-right shrink-0">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">4</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">mnt</span>
+            </div>
+          </article>
+
+          <!-- Arrival 2: MRT opposite -->
+          <article class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-mrt dark:bg-dark-mrt text-light-on-mrt dark:text-dark-on-mrt font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">subway</span>
+                  <span data-design-text-token="label-sm">MRT</span>
+                </span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Arah Bundaran HI
+                </span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-ontime dark:text-dark-ontime">
+                Tepat waktu • Peron 1
+              </span>
+            </div>
+            <div class="text-right shrink-0">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">2</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">mnt</span>
+            </div>
+          </article>
+
+          <!-- Arrival 3: LRT -->
+          <article class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-lrt dark:bg-dark-lrt text-light-on-lrt dark:text-dark-on-lrt font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">tram</span>
+                  <span data-design-text-token="label-sm">LRT BK</span>
+                </span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Arah Jati Mulya
+                </span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-delayed dark:text-dark-delayed">
+                Terlambat 3 mnt
+              </span>
+            </div>
+            <div class="text-right shrink-0">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">9</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">mnt</span>
+            </div>
+          </article>
+
+          <!-- Arrival 4: TJ -->
+          <article class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-tj dark:bg-dark-tj text-light-on-tj dark:text-dark-on-tj font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">directions_bus</span>
+                  <span data-design-text-token="label-sm">TJ 1</span>
+                </span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Arah Blok M
+                </span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-ontime dark:text-dark-ontime">
+                Tepat waktu • Halte Dukuh Atas 1
+              </span>
+            </div>
+            <div class="text-right shrink-0">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">6</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">mnt</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Panel 2: Rute (Hidden by default) -->
+        <div role="tabpanel" id="panel-rute" aria-labelledby="tab-rute" tabindex="0" hidden class="flex flex-col gap-sm">
+          <div class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">MRT Utara–Selatan (Lebak Bulus — Bundaran HI)</p>
+          </div>
+          <div class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">LRT Jabodebek Lin Bekasi &amp; Cibubur</p>
+          </div>
+        </div>
+
+        <!-- Panel 3: Fasilitas (Hidden by default) -->
+        <div role="tabpanel" id="panel-fasilitas" aria-labelledby="tab-fasilitas" tabindex="0" hidden class="grid grid-cols-2 gap-sm">
+          <div class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">elevator</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Lift Disabilitas</span>
+          </div>
+          <div class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">wc</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Toilet Umum</span>
+          </div>
+          <div class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">mosque</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Musala</span>
+          </div>
+          <div class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">pedal_bike</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Parkir Sepeda</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    function switchStopTab(tab) {
+      ['kedatangan', 'rute', 'fasilitas'].forEach(function (name) {
+        var btn = document.getElementById('tab-' + name);
+        var panel = document.getElementById('panel-' + name);
+        var active = name === tab;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        if (active) {
+          btn.classList.add('bg-light-surface', 'dark:bg-dark-surface', 'text-light-on-surface', 'dark:text-dark-on-surface', 'shadow-sm');
+          btn.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          panel.removeAttribute('hidden');
+        } else {
+          btn.classList.remove('bg-light-surface', 'dark:bg-dark-surface', 'text-light-on-surface', 'dark:text-dark-on-surface', 'shadow-sm');
+          btn.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

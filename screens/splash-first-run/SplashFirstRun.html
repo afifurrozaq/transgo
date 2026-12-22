@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransGo Jakarta — Splash &amp; Izin Lokasi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between p-xl bg-light-surface dark:bg-dark-surface relative">
+
+    <!-- Top bar: Dark mode toggle (utility, no account) -->
+    <header class="flex items-center justify-between">
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-label-md" aria-hidden="true">bolt</span>
+        <span data-design-text-token="label-sm">Tanpa akun • Gratis</span>
+      </span>
+      <button
+        type="button"
+        onclick="document.documentElement.classList.toggle('dark')"
+        aria-label="Ubah mode tampilan"
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        class="inline-flex items-center justify-center w-tap-min h-tap-min rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <!-- Center Brand Hero -->
+    <main class="flex flex-col items-center text-center gap-lg my-auto py-xl">
+      <!-- Custom TransGo Jakarta Logo Mark -->
+      <div class="w-20 h-20 rounded-xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shadow-lg">
+        <svg class="w-11 h-11" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="4.5" stroke="currentColor" stroke-width="3"/>
+          <circle cx="30" cy="30" r="4.5" fill="currentColor"/>
+          <path d="M14 18.5V24C14 27.3137 16.6863 30 20 30H25.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path d="M22 14H28C30.2091 14 32 15.7909 32 18V22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 4"/>
+        </svg>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+          TransGo Jakarta
+        </h1>
+        <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">
+          Telusuri Jalur, Hubungkan Perjalanan
+        </p>
+      </div>
+
+      <!-- 4 Mode Pills showing unified Jakarta transit -->
+      <div class="flex flex-wrap items-center justify-center gap-sm pt-sm" aria-label="Moda transportasi yang didukung">
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-tj-container dark:bg-dark-tj-container text-light-on-tj-container dark:text-dark-on-tj-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">directions_bus</span>
+          <span data-design-text-token="label-sm">TJ</span>
+        </span>
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-krl-container dark:bg-dark-krl-container text-light-on-krl-container dark:text-dark-on-krl-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">train</span>
+          <span data-design-text-token="label-sm">KRL</span>
+        </span>
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-mrt-container dark:bg-dark-mrt-container text-light-on-mrt-container dark:text-dark-on-mrt-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">subway</span>
+          <span data-design-text-token="label-sm">MRT</span>
+        </span>
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-lrt-container dark:bg-dark-lrt-container text-light-on-lrt-container dark:text-dark-on-lrt-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">tram</span>
+          <span data-design-text-token="label-sm">LRT</span>
+        </span>
+      </div>
+    </main>
+
+    <!-- Bottom Location Permission Prompt Card -->
+    <section aria-label="Izin lokasi" class="w-full">
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="p-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-sm flex flex-col gap-md"
+      >
+        <div class="flex items-start gap-md">
+          <div class="w-tap-min h-tap-min shrink-0 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center justify-center text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">location_on</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+              Lihat halte &amp; stasiun terdekat
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Kami memakai lokasi Anda hanya untuk menampilkan jarak ke halte dan waktu tiba bus atau kereta berikutnya. Tidak disimpan, tanpa perlu daftar.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-sm pt-xs">
+          <!-- COMPONENT: button-primary -->
+          <button
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-sm min-h-tap-min px-lg py-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md shadow-sm hover:opacity-90 active:scale-95 transition-transform duration-tap-feedback"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">my_location</span>
+            <span data-design-text-token="label-md">Aktifkan Lokasi</span>
+          </button>
+
+          <!-- COMPONENT: button-tertiary -->
+          <button
+            data-component-id="button-tertiary"
+            data-component-type="button"
+            data-component-variant="tertiary"
+            type="button"
+            class="w-full inline-flex items-center justify-center min-h-tap-min px-lg py-sm rounded-md bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-tap-feedback"
+          >
+            <span data-design-text-token="label-md">Nanti saja, pilih halte manual</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+  </div>
+
+</body>
+</html>

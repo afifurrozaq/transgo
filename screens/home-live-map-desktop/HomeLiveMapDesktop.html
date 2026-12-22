@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransGo Jakarta — Peta Langsung (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full relative overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low flex">
+
+    <!-- FULL-BLEED DESKTOP MAP CANVAS -->
+    <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+      <svg class="w-full h-full object-cover" viewBox="0 0 1280 900" fill="none" preserveAspectRatio="xMidYMid slice">
+        <rect width="1280" height="900" class="fill-[#F3EFE6] dark:fill-dark-surface-container-low"/>
+        <!-- City Blocks -->
+        <rect x="460" y="60" width="210" height="150" rx="12" class="fill-[#E7E2D8] dark:fill-dark-surface"/>
+        <rect x="700" y="60" width="240" height="150" rx="12" class="fill-[#E7E2D8] dark:fill-dark-surface"/>
+        <rect x="970" y="60" width="260" height="180" rx="12" class="fill-[#E7E2D8] dark:fill-dark-surface"/>
+        <rect x="460" y="240" width="210" height="190" rx="12" class="fill-[#E7E2D8] dark:fill-dark-surface"/>
+        <rect x="700" y="240" width="240" height="190" rx="12" class="fill-[#E7E2D8] dark:fill-dark-surface"/>
+        <rect x="970" y="270" width="260" height="160" rx="12" class="fill-[#E7E2D8] dark:fill-dark-surface"/>
+        <rect x="460" y="480" width="210" height="220" rx="12" class="fill-[#E7E2D8] dark:fill-dark-surface"/>
+        <rect x="700" y="480" width="240" height="220" rx="12" class="fill-[#E7E2D8] dark:fill-dark-surface"/>
+        <rect x="970" y="480" width="260" height="220" rx="12" class="fill-[#E7E2D8] dark:fill-dark-surface"/>
+        <!-- Parks / Bundaran HI & Taman Monas -->
+        <circle cx="685" cy="225" r="32" class="fill-[#A8D592] dark:fill-dark-ontime-container/40"/>
+        <rect x="716" y="76" width="140" height="80" rx="14" class="fill-[#A8D592] dark:fill-dark-ontime-container/40"/>
+        <rect x="476" y="256" width="90" height="110" rx="14" class="fill-[#A8D592] dark:fill-dark-ontime-container/40"/>
+        <!-- Major White Arteries -->
+        <path d="M685 0 V900" class="stroke-white dark:stroke-dark-outline-variant/60" stroke-width="26"/>
+        <path d="M0 455 H1280" class="stroke-white dark:stroke-dark-outline-variant/60" stroke-width="22"/>
+        <path d="M0 225 H1280" class="stroke-white dark:stroke-dark-outline-variant/40" stroke-width="14"/>
+        <!-- Street Labels -->
+        <text x="740" y="459" font-family="Instrument Sans, sans-serif" font-size="11" fill="#64748B">Jl. Kebon Sirih</text>
+        <text x="720" y="229" font-family="Instrument Sans, sans-serif" font-size="11" fill="#64748B">Bundaran HI</text>
+        <!-- Transit Lines -->
+        <path d="M678 20 V880" class="stroke-light-tj/80 dark:stroke-dark-tj" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M694 40 V880" class="stroke-light-mrt/80 dark:stroke-dark-mrt" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M400 448 L685 455 L1240 455" class="stroke-light-krl/80 dark:stroke-dark-krl" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M685 455 L960 455 L1120 180" class="stroke-light-lrt/80 dark:stroke-dark-lrt" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Interchange Stations -->
+        <circle cx="685" cy="225" r="7" class="fill-white dark:fill-dark-surface stroke-light-tj dark:stroke-dark-tj" stroke-width="3"/>
+        <circle cx="685" cy="455" r="8" class="fill-white dark:fill-dark-surface stroke-light-tj dark:stroke-dark-tj" stroke-width="3"/>
+        <!-- User Location -->
+        <circle cx="610" cy="340" r="18" class="fill-light-tj/20 dark:fill-dark-tj/20"/>
+        <circle cx="610" cy="340" r="7" class="fill-light-tj dark:fill-dark-tj stroke-white dark:stroke-dark-surface" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <!-- LEFT FLOATING SIDEBAR PANEL (400px) -->
+    <aside class="relative z-20 w-[400px] m-lg rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-2xl flex flex-col justify-between p-lg gap-lg">
+      <!-- Brand + Live Pulse + Dark Mode -->
+      <div class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_transit</span>
+            </div>
+            <div>
+              <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">TransGo Jakarta</h1>
+              <div class="flex items-center gap-xs">
+                <span class="w-2 h-2 rounded-full bg-light-ontime dark:bg-dark-ontime animate-pulse" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Diperbarui 8 dtk lalu</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-xs">
+            <a
+              href="../emoney-menu/EmoneyMenu.html"
+              aria-label="Cek Kartu dan Riwayat E-Money"
+              class="inline-flex items-center gap-xs min-h-tap-min px-md py-xs rounded-full bg-light-tj-container dark:bg-dark-tj-container text-light-on-tj-container dark:text-dark-on-tj-container border border-light-tj/25 dark:border-dark-tj/30 font-label text-label-sm font-semibold hover:opacity-90 transition-opacity"
+            >
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">contactless</span>
+              <span data-design-text-token="label-sm">Cek E-Money</span>
+            </a>
+            <button
+              type="button"
+              onclick="document.documentElement.classList.toggle('dark')"
+              aria-label="Ubah mode tampilan"
+              class="inline-flex items-center justify-center w-tap-min h-tap-min rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/50 dark:border-dark-outline-variant/50"
+            >
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <form
+          data-component-id="searchbar-standard"
+          data-component-type="searchbar"
+          data-component-variant="standard"
+          role="search"
+          class="flex items-center w-full min-h-tap-min px-md py-xs rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 gap-sm"
+        >
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+          <input
+            type="search"
+            aria-label="Cari halte, stasiun, atau tujuan"
+            placeholder="Mau ke mana?"
+            class="flex-1 bg-transparent border-0 p-0 text-body-md font-body text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant focus:ring-0"
+          />
+          <button type="button" aria-label="Rencanakan perjalanan" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/50">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions</span>
+          </button>
+        </form>
+
+        <!-- Mode Filter Chips -->
+        <div class="flex flex-wrap items-center gap-xs" role="group" aria-label="Filter moda transportasi">
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center justify-center min-h-tap-min px-md py-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Semua</span>
+          </button>
+          <button data-component-id="chip-tj" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-xs min-h-tap-min px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface text-light-tj dark:text-dark-tj border border-light-outline-variant/50 font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">directions_bus</span>
+            <span data-design-text-token="label-sm">TJ</span>
+          </button>
+          <button data-component-id="chip-krl" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-xs min-h-tap-min px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface text-light-krl dark:text-dark-krl border border-light-outline-variant/50 font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">train</span>
+            <span data-design-text-token="label-sm">KRL</span>
+          </button>
+          <button data-component-id="chip-mrt" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-xs min-h-tap-min px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface text-light-mrt dark:text-dark-mrt border border-light-outline-variant/50 font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">subway</span>
+            <span data-design-text-token="label-sm">MRT</span>
+          </button>
+          <button data-component-id="chip-lrt" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-xs min-h-tap-min px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface text-light-lrt dark:text-dark-lrt border border-light-outline-variant/50 font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">tram</span>
+            <span data-design-text-token="label-sm">LRT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Service Alert Banner -->
+      <div class="p-md rounded-md bg-light-delayed-container dark:bg-dark-delayed-container text-light-on-delayed-container dark:text-dark-on-delayed-container flex items-start gap-sm">
+        <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">warning</span>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Kepadatan Koridor 1 TJ</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Antrean 5–8 mnt di sekitar Sarinah akibat rekayasa lalu lintas.</span>
+        </div>
+      </div>
+
+      <!-- Nearby Stops List -->
+      <div class="flex flex-col gap-sm flex-1">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Halte &amp; Stasiun Terdekat</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Favorit</span>
+        </div>
+
+        <a href="#tosari" class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Halte Tosari</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-tj-container dark:bg-dark-tj-container text-light-on-tj-container dark:text-dark-on-tj-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">directions_bus</span>
+                <span data-design-text-token="label-sm">TJ 1</span>
+              </span>
+            </div>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">180 m • Arah Kota</span>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-ontime dark:text-dark-ontime tabular-nums">2 mnt</span>
+        </a>
+
+        <a href="#dukuh-atas" class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Stasiun Dukuh Atas BNI</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-mrt-container dark:bg-dark-mrt-container text-light-on-mrt-container dark:text-dark-on-mrt-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">subway</span>
+                <span data-design-text-token="label-sm">MRT</span>
+              </span>
+            </div>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">350 m • Arah Lebak Bulus</span>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-ontime dark:text-dark-ontime tabular-nums">4 mnt</span>
+        </a>
+
+        <a href="#sudirman" class="p-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Stasiun Sudirman</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-krl-container dark:bg-dark-krl-container text-light-on-krl-container dark:text-dark-on-krl-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">train</span>
+                <span data-design-text-token="label-sm">KRL</span>
+              </span>
+            </div>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">420 m • Arah Cikarang</span>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-delayed dark:text-dark-delayed tabular-nums">7 mnt</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAP AREA: Floating Vehicle Markers, Compact Card & Map Controls -->
+    <main class="relative flex-1 p-lg flex flex-col justify-between pointer-events-none">
+      <!-- Top-Right Legend & Mode Key -->
+      <div class="self-end pointer-events-auto flex items-center gap-sm p-sm rounded-lg bg-light-surface/95 dark:bg-dark-surface/95 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-lg">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-xs">Legenda Jalur:</span>
+        <span class="inline-flex items-center gap-xs text-light-tj dark:text-dark-tj font-label text-label-sm"><span class="material-symbols-outlined text-label-md" aria-hidden="true">directions_bus</span> TJ</span>
+        <span class="inline-flex items-center gap-xs text-light-krl dark:text-dark-krl font-label text-label-sm"><span class="material-symbols-outlined text-label-md" aria-hidden="true">train</span> KRL</span>
+        <span class="inline-flex items-center gap-xs text-light-mrt dark:text-dark-mrt font-label text-label-sm"><span class="material-symbols-outlined text-label-md" aria-hidden="true">subway</span> MRT</span>
+        <span class="inline-flex items-center gap-xs text-light-lrt dark:text-dark-lrt font-label text-label-sm"><span class="material-symbols-outlined text-label-md" aria-hidden="true">tram</span> LRT</span>
+      </div>
+
+      <!-- Floating Vehicle Markers on Map -->
+      <div class="relative flex-1">
+        <button type="button" data-vehicle-id="tj1" aria-pressed="true" aria-label="Bus TransJakarta Koridor 1, 3 menit lagi" class="vehicle-marker pointer-events-auto absolute top-[96px] left-[204px] min-w-tap-min min-h-tap-min inline-flex flex-col items-center group focus:outline-none">
+          <span class="vehicle-pill px-md py-0.5 rounded-full bg-light-surface dark:bg-dark-surface border-[1.5px] border-dashed border-light-tj dark:border-dark-tj text-light-tj dark:text-dark-tj shadow-md ring-2 ring-light-primary/25 dark:ring-dark-primary/30 scale-105 transition-all">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold tabular-nums">~1 • 3 mnt</span>
+          </span>
+          <img src="../../images/bus_icon.jpg" alt="Bus TransJakarta" class="vehicle-img -mt-1 w-16 h-16 object-contain -rotate-[55deg] scale-110 mix-blend-multiply dark:mix-blend-normal dark:rounded-full dark:bg-light-surface/95 dark:p-1 dark:shadow-md transition-transform group-hover:scale-110" />
+        </button>
+
+        <button type="button" data-vehicle-id="mrt" aria-pressed="false" aria-label="MRT Jakarta Ratangga, 4 menit lagi" class="vehicle-marker pointer-events-auto absolute top-[292px] left-[226px] min-w-tap-min min-h-tap-min inline-flex flex-col items-center group focus:outline-none">
+          <span class="vehicle-pill px-md py-0.5 rounded-full bg-light-surface dark:bg-dark-surface border-[1.5px] border-dashed border-light-mrt dark:border-dark-mrt text-light-mrt dark:text-dark-mrt shadow-sm transition-all">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold tabular-nums">MRT • 4 mnt</span>
+          </span>
+          <img src="../../images/mrt_icon_back.jpg" alt="MRT Jakarta" class="vehicle-img -mt-1 w-16 h-16 object-contain -rotate-[55deg] mix-blend-multiply dark:mix-blend-normal dark:rounded-full dark:bg-light-surface/95 dark:p-1 dark:shadow-md transition-transform group-hover:scale-110" />
+        </button>
+
+        <button type="button" data-vehicle-id="krl" aria-pressed="false" aria-label="KRL Commuter Line, 7 menit lagi" class="vehicle-marker pointer-events-auto absolute top-[324px] left-[84px] min-w-tap-min min-h-tap-min inline-flex flex-col items-center group focus:outline-none">
+          <span class="vehicle-pill px-md py-0.5 rounded-full bg-light-surface dark:bg-dark-surface border-[1.5px] border-dashed border-light-krl dark:border-dark-krl text-light-krl dark:text-dark-krl shadow-sm transition-all">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold tabular-nums">KRL • 7 mnt</span>
+          </span>
+          <img src="../../images/train_icon.jpg" alt="KRL Commuter Line" class="vehicle-img -mt-2 w-16 h-16 object-contain -scale-x-100 -rotate-[26deg] mix-blend-multiply dark:mix-blend-normal dark:rounded-full dark:bg-light-surface/95 dark:p-1 dark:shadow-md transition-transform group-hover:scale-110" />
+        </button>
+
+        <button type="button" data-vehicle-id="lrt" aria-pressed="false" aria-label="LRT Jabodebek, 5 menit lagi" class="vehicle-marker pointer-events-auto absolute top-[210px] left-[556px] min-w-tap-min min-h-tap-min inline-flex flex-col items-center group focus:outline-none">
+          <span class="vehicle-pill px-md py-0.5 rounded-full bg-light-surface dark:bg-dark-surface border-[1.5px] border-dashed border-light-lrt dark:border-dark-lrt text-light-lrt dark:text-dark-lrt shadow-sm transition-all">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold tabular-nums">LRT • 5 mnt</span>
+          </span>
+          <img src="../../images/lrt_icon_back.jpg" alt="LRT Jabodebek" class="vehicle-img -mt-1 w-16 h-16 object-contain -rotate-[32deg] mix-blend-multiply dark:mix-blend-normal dark:rounded-full dark:bg-light-surface/95 dark:p-1 dark:shadow-md transition-transform group-hover:scale-110" />
+        </button>
+
+        <button type="button" data-vehicle-id="mikrotrans" aria-pressed="false" aria-label="Mikrotrans JakLingko JAK 10, 2 menit lagi" class="vehicle-marker pointer-events-auto absolute top-[128px] left-[52px] min-w-tap-min min-h-tap-min inline-flex flex-col items-center group focus:outline-none">
+          <span class="vehicle-pill px-md py-0.5 rounded-full bg-light-surface dark:bg-dark-surface border-[1.5px] border-dashed border-[#0E7490] text-[#0E7490] dark:text-[#67E8F9] shadow-sm transition-all">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold tabular-nums">JAK 10 • 2 mnt</span>
+          </span>
+          <img src="../../images/mikrotrans_icon.jpg" alt="Mikrotrans JakLingko" class="vehicle-img -mt-2 w-14 h-14 object-contain -scale-x-100 -rotate-[26deg] mix-blend-multiply dark:mix-blend-normal dark:rounded-full dark:bg-light-surface/95 dark:p-1 dark:shadow-md transition-transform group-hover:scale-110" />
+        </button>
+      </div>
+
+      <!-- Bottom-Right Floating Compact Vehicle Card + Map Controls -->
+      <div class="flex items-end justify-between gap-lg">
+        <article
+          id="selected-vehicle-card"
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          aria-live="polite"
+          class="pointer-events-auto w-full max-w-sm p-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-xl flex flex-col gap-sm transition-all"
+        >
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span id="card-mode-badge" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-tj dark:bg-dark-tj text-light-on-tj dark:text-dark-on-tj font-label text-label-sm">
+                <span id="card-mode-icon" class="material-symbols-outlined text-label-md" aria-hidden="true">directions_bus</span>
+                <span id="card-mode-code" data-design-text-token="label-sm">TJ 1</span>
+              </span>
+              <div>
+                <h3 id="card-route-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Blok M — Kota</h3>
+                <p id="card-next-stop" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Berikutnya: Bundaran HI</p>
+              </div>
+            </div>
+            <span id="card-eta" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-ontime dark:text-dark-ontime tabular-nums">3 mnt</span>
+          </div>
+          <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span id="card-updated" data-design-text-token="label-sm">Diperbarui 8 dtk lalu</span>
+            <span id="card-status" data-design-text-token="label-sm" class="text-light-ontime dark:text-dark-ontime font-semibold">Tepat waktu</span>
+          </div>
+        </article>
+
+        <div class="pointer-events-auto flex flex-col gap-sm">
+          <button type="button" aria-label="Lapisan peta" class="inline-flex items-center justify-center w-tap-min h-tap-min rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 shadow-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+          </button>
+          <button type="button" aria-label="Lokasi saya" class="inline-flex items-center justify-center w-tap-min h-tap-min rounded-full bg-light-surface dark:bg-dark-surface text-light-tj dark:text-dark-tj border border-light-outline-variant/60 shadow-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">my_location</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const VEHICLES = {
+        tj1: {
+          code: 'TJ 1',
+          icon: 'directions_bus',
+          badgeClass: 'inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-tj dark:bg-dark-tj text-light-on-tj dark:text-dark-on-tj font-label text-label-sm',
+          title: 'Blok M — Kota',
+          nextStop: 'Berikutnya: Bundaran HI',
+          eta: '3 mnt',
+          etaClass: 'font-headline text-headline-md text-light-ontime dark:text-dark-ontime tabular-nums',
+          updated: 'Diperbarui 8 dtk lalu',
+          status: 'Tepat waktu',
+          statusClass: 'text-light-ontime dark:text-dark-ontime font-semibold'
+        },
+        mrt: {
+          code: 'MRT',
+          icon: 'subway',
+          badgeClass: 'inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-mrt dark:bg-dark-mrt text-light-on-mrt dark:text-dark-on-mrt font-label text-label-sm',
+          title: 'Lebak Bulus — Bundaran HI',
+          nextStop: 'Berikutnya: Dukuh Atas BNI',
+          eta: '4 mnt',
+          etaClass: 'font-headline text-headline-md text-light-ontime dark:text-dark-ontime tabular-nums',
+          updated: 'Diperbarui 5 dtk lalu',
+          status: 'Tepat waktu',
+          statusClass: 'text-light-ontime dark:text-dark-ontime font-semibold'
+        },
+        krl: {
+          code: 'KRL',
+          icon: 'train',
+          badgeClass: 'inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-krl dark:bg-dark-krl text-light-on-krl dark:text-dark-on-krl font-label text-label-sm',
+          title: 'Tanah Abang — Cikarang',
+          nextStop: 'Berikutnya: Stasiun Sudirman',
+          eta: '7 mnt',
+          etaClass: 'font-headline text-headline-md text-light-delayed dark:text-dark-delayed tabular-nums',
+          updated: 'Diperbarui 12 dtk lalu',
+          status: 'Padat • +2 mnt',
+          statusClass: 'text-light-delayed dark:text-dark-delayed font-semibold'
+        },
+        lrt: {
+          code: 'LRT',
+          icon: 'tram',
+          badgeClass: 'inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-lrt dark:bg-dark-lrt text-light-on-lrt dark:text-dark-on-lrt font-label text-label-sm',
+          title: 'Harjamukti — Dukuh Atas',
+          nextStop: 'Berikutnya: Stasiun Setiabudi',
+          eta: '5 mnt',
+          etaClass: 'font-headline text-headline-md text-light-ontime dark:text-dark-ontime tabular-nums',
+          updated: 'Diperbarui 6 dtk lalu',
+          status: 'Tepat waktu',
+          statusClass: 'text-light-ontime dark:text-dark-ontime font-semibold'
+        },
+        mikrotrans: {
+          code: 'JAK 10',
+          icon: 'airport_shuttle',
+          badgeClass: 'inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-[#0E7490] dark:bg-[#0891B2] text-white font-label text-label-sm',
+          title: 'Tanah Abang — Kota',
+          nextStop: 'Berikutnya: Simpang Kebon Sirih',
+          eta: '2 mnt',
+          etaClass: 'font-headline text-headline-md text-light-ontime dark:text-dark-ontime tabular-nums',
+          updated: 'Diperbarui 4 dtk lalu',
+          status: 'Tepat waktu',
+          statusClass: 'text-light-ontime dark:text-dark-ontime font-semibold'
+        }
+      };
+
+      const markers = document.querySelectorAll('.vehicle-marker');
+      const badge = document.getElementById('card-mode-badge');
+      const icon = document.getElementById('card-mode-icon');
+      const code = document.getElementById('card-mode-code');
+      const title = document.getElementById('card-route-title');
+      const nextStop = document.getElementById('card-next-stop');
+      const eta = document.getElementById('card-eta');
+      const updated = document.getElementById('card-updated');
+      const status = document.getElementById('card-status');
+
+      markers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.vehicleId;
+          const v = VEHICLES[id];
+          if (!v) return;
+
+          markers.forEach((m) => {
+            const isSelected = m === btn;
+            m.setAttribute('aria-pressed', String(isSelected));
+            const pill = m.querySelector('.vehicle-pill');
+            const img = m.querySelector('.vehicle-img');
+            if (pill) {
+              pill.classList.toggle('ring-2', isSelected);
+              pill.classList.toggle('ring-light-primary/25', isSelected);
+              pill.classList.toggle('dark:ring-dark-primary/30', isSelected);
+              pill.classList.toggle('scale-105', isSelected);
+              pill.classList.toggle('shadow-md', isSelected);
+              pill.classList.toggle('shadow-sm', !isSelected);
+            }
+            if (img) {
+              img.classList.toggle('scale-110', isSelected);
+            }
+          });
+
+          badge.className = v.badgeClass;
+          icon.textContent = v.icon;
+          code.textContent = v.code;
+          title.textContent = v.title;
+          nextStop.textContent = v.nextStop;
+          eta.textContent = v.eta;
+          eta.className = v.etaClass;
+          updated.textContent = v.updated;
+          status.textContent = v.status;
+          status.className = v.statusClass;
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
